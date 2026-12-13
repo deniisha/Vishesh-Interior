@@ -1,0 +1,219 @@
+
+const menuButton = document.getElementById("menuButton");
+const menuPanel = document.getElementById("menuPanel");
+
+const heroImage = document.getElementById("heroImage");
+const previewImage = document.getElementById("previewImage");
+const previewLabel = document.getElementById("previewLabel");
+
+const rooms = {
+  Bedroom: {
+  hero: "https://www.beautifulhomes.asianpaints.com/content/dam/asianpaintsbeautifulhomes/gallery/bedroom/contemporary-master-bedroom-with-beige-upholstered-bed-and-wooden-paneling/elegant-wooden-wall-bedroom-design.jpg",
+  preview: "https://www.beautifulhomes.asianpaints.com/content/dam/asianpaintsbeautifulhomes/gallery/bedroom/contemporary-master-bedroom-with-beige-upholstered-bed-and-wooden-paneling/elegant-wooden-wall-bedroom-design.jpg"
+},
+
+  Living: {
+    hero: "https://goldarainteriors.com/cdn/shop/articles/blog_e9412f17-9bff-4e5e-9065-e03b78d3fb9d.png?v=1779397948&width=3840",
+    preview: "https://goldarainteriors.com/cdn/shop/articles/blog_e9412f17-9bff-4e5e-9065-e03b78d3fb9d.png?v=1779397948&width=3840"
+  },
+
+  Kitchen: {
+    hero: "https://d3gq2merok8n5r.cloudfront.net/abhinav/designs-sg-1633500163-pPxOT/1-2025-1736069156-Mlnx2/jfm-1736069166-hHEHT/ki-1736069174-McAfS/123-1728551364-avfjusgsdsg-1740642185-kD7q5.jpg",
+    preview: "https://d3gq2merok8n5r.cloudfront.net/abhinav/designs-sg-1633500163-pPxOT/1-2025-1736069156-Mlnx2/jfm-1736069166-hHEHT/ki-1736069174-McAfS/123-1728551364-avfjusgsdsg-1740642185-kD7q5.jpg"
+  },
+
+ Dining: {
+  hero: "https://images.squarespace-cdn.com/content/v1/6144ada1425c1c77172405e4/efa0dae8-18de-4ccd-842d-87634b5307d0/Dining%2BRoom.jpg",
+  preview: "https://images.squarespace-cdn.com/content/v1/6144ada1425c1c77172405e4/efa0dae8-18de-4ccd-842d-87634b5307d0/Dining%2BRoom.jpg"
+}
+};
+
+// Menu button
+menuButton.addEventListener("click", () => {
+  const isOpen = menuPanel.classList.toggle("open");
+
+  menuButton.setAttribute(
+    "aria-expanded",
+    String(isOpen)
+  );
+});
+
+// Close menu after clicking a link
+menuPanel.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    menuPanel.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+  });
+});
+
+// Room image changing
+document.querySelectorAll(".room-tab").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const room = button.dataset.room;
+    const images = rooms[room];
+
+    heroImage.style.backgroundImage =
+      `url("${images.hero}")`;
+
+    previewImage.src = images.preview;
+    previewImage.alt = `${room} interior preview`;
+
+    previewLabel.textContent = room;
+
+    document.querySelectorAll(".room-tab")
+      .forEach(tab => tab.classList.remove("active"));
+
+    button.classList.add("active");
+
+  });
+
+});
+
+// Automatic copyright year
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+
+const galleryImages = {
+  "Living Room": [
+  "images/living-room/living1.jpeg",
+  "images/living-room/living2.jpeg",
+  "images/living-room/living3.jpeg",
+  "images/living-room/living4.jpeg"
+],
+
+  "Modular Kitchen": [
+  "images/modular-kitchen/kitchen1.jpeg",
+  "images/modular-kitchen/kitchen2.jpeg",
+  "images/modular-kitchen/kitchen3.jpeg",
+  "images/modular-kitchen/kitchen4.jpeg",
+  "images/modular-kitchen/kitchen5.jpeg"
+],
+
+"Bedroom": [
+  "images/bedroom/bedroom1.jpeg",
+  "images/bedroom/bedroom2.jpeg",
+  "images/bedroom/bedroom3.jpeg",
+  "images/bedroom/bedroom4.jpeg",
+  "images/bedroom/bedroom5.jpeg",
+  "images/bedroom/bedroom6.jpeg"
+],
+
+"Bathroom": [
+  "images/bathroom/bathroom1.jpeg",
+  "images/bathroom/bathroom2.jpeg",
+  "images/bathroom/bathroom3.jpeg",
+  "images/bathroom/bathroom4.jpeg",
+  "images/bathroom/bathroom5.jpeg"
+],
+
+"TV Panel": [
+  "images/tv-panel/tv1.jpeg",
+  "images/tv-panel/tv2.jpeg",
+  "images/tv-panel/tv3.jpeg",
+  "images/tv-panel/tv4.jpeg",
+  "images/tv-panel/tv5.jpeg",
+  "images/tv-panel/tv6.jpeg",
+  "images/tv-panel/tv7.jpeg",
+  "images/tv-panel/tv8.jpeg"
+]
+};
+ 
+
+document.querySelectorAll("[data-gallery]").forEach((folder, index) => {
+
+  const category = Object.keys(galleryImages)[index];
+  const images = galleryImages[category];
+
+  const image = folder.querySelector(".gallery-image");
+  const count = folder.querySelector(".gallery-count");
+  const prev = folder.querySelector(".prev");
+  const next = folder.querySelector(".next");
+
+  let current = 0;
+
+  function showImage(newIndex) {
+    current = (newIndex + images.length) % images.length;
+
+    image.src = images[current];
+
+    count.textContent =
+      String(current + 1).padStart(2, "0") +
+      " / " + String(images.length).padStart(2, "0");
+  }
+
+  prev.onclick = () => showImage(current - 1);
+  next.onclick = () => showImage(current + 1);
+
+  showImage(0);
+});
+
+
+const lightbox = document.getElementById("imageLightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+
+let activeGallery = [];
+let activeImageIndex = 0;
+
+document.querySelectorAll(".gallery-image").forEach((img) => {
+  img.addEventListener("click", () => {
+    const folder = img.closest("[data-gallery]");
+    const category = Object.keys(galleryImages)[
+      [...document.querySelectorAll("[data-gallery]")].indexOf(folder)
+    ];
+
+    activeGallery = galleryImages[category];
+    activeImageIndex = activeGallery.indexOf(img.src.split("?")[0]);
+
+    if (activeImageIndex < 0) {
+      activeImageIndex = activeGallery.findIndex(url =>
+        img.src.startsWith(url.split("?")[0])
+      );
+    }
+
+    if (activeImageIndex < 0) activeImageIndex = 0;
+
+    lightbox.classList.add("active");
+    updateLightbox();
+  });
+});
+
+function updateLightbox() {
+  lightboxImage.src = activeGallery[activeImageIndex];
+}
+
+function closeLightbox() {
+  lightbox.classList.remove("active");
+}
+
+document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+
+document.getElementById("lightboxPrev").addEventListener("click", () => {
+  activeImageIndex = (activeImageIndex - 1 + activeGallery.length) % activeGallery.length;
+  updateLightbox();
+});
+
+document.getElementById("lightboxNext").addEventListener("click", () => {
+  activeImageIndex = (activeImageIndex + 1) % activeGallery.length;
+  updateLightbox();
+});
+
+lightbox.addEventListener("click", (e) => {
+  if (e.target === lightbox) closeLightbox();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (!lightbox.classList.contains("active")) return;
+
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowRight") {
+    activeImageIndex = (activeImageIndex + 1) % activeGallery.length;
+    updateLightbox();
+  }
+  if (e.key === "ArrowLeft") {
+    activeImageIndex = (activeImageIndex - 1 + activeGallery.length) % activeGallery.length;
+    updateLightbox();
+  }
+});
