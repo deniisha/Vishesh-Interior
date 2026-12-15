@@ -117,7 +117,30 @@ const galleryImages = {
   "images/tv-panel/tv5.jpeg",
   "images/tv-panel/tv6.jpeg",
   "images/tv-panel/tv7.jpeg",
-  "images/tv-panel/tv8.jpeg"
+  "images/tv-panel/tv8.jpeg",
+  "images/tv-panel/tv9.jpeg",
+  "images/tv-panel/tv10.jpeg",
+  "images/tv-panel/tv11.jpeg",
+  "images/tv-panel/tv12.jpeg",
+  "images/tv-panel/tv13.jpeg",
+  "images/tv-panel/tv14.jpeg",
+  "images/tv-panel/tv15.jpeg",
+  "images/tv-panel/tv16.jpeg",
+  "images/tv-panel/tv17.jpeg"
+],
+
+"Fall Ceiling": [
+  "images/fall-ceiling/ceiling1.jpeg",
+  "images/fall-ceiling/ceiling2.jpeg",
+  "images/fall-ceiling/ceiling3.jpeg",
+  "images/fall-ceiling/ceiling4.jpeg",
+  "images/fall-ceiling/ceiling5.jpeg",
+  "images/fall-ceiling/ceiling6.jpeg",
+  "images/fall-ceiling/ceiling7.jpeg",
+  "images/fall-ceiling/ceiling8.jpeg",
+  "images/fall-ceiling/ceiling9.jpeg",
+  "images/fall-ceiling/ceiling10.jpeg",
+  "images/fall-ceiling/ceiling11.jpeg"
 ]
 };
  
