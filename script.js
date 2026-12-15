@@ -109,24 +109,24 @@ const galleryImages = {
   "images/bathroom/bathroom5.jpeg"
 ],
 
-"TV Panel": [
-  "images/tv-panel/tv1.jpeg",
-  "images/tv-panel/tv2.jpeg",
-  "images/tv-panel/tv3.jpeg",
-  "images/tv-panel/tv4.jpeg",
-  "images/tv-panel/tv5.jpeg",
-  "images/tv-panel/tv6.jpeg",
-  "images/tv-panel/tv7.jpeg",
-  "images/tv-panel/tv8.jpeg",
-  "images/tv-panel/tv9.jpeg",
-  "images/tv-panel/tv10.jpeg",
-  "images/tv-panel/tv11.jpeg",
-  "images/tv-panel/tv12.jpeg",
-  "images/tv-panel/tv13.jpeg",
-  "images/tv-panel/tv14.jpeg",
-  "images/tv-panel/tv15.jpeg",
-  "images/tv-panel/tv16.jpeg",
-  "images/tv-panel/tv17.jpeg"
+"TV Unit": [
+  "images/tv-unit/tv1.jpeg",
+  "images/tv-unit/tv2.jpeg",
+  "images/tv-unit/tv3.jpeg",
+  "images/tv-unit/tv4.jpeg",
+  "images/tv-unit/tv5.jpeg",
+  "images/tv-unit/tv6.jpeg",
+  "images/tv-unit/tv7.jpeg",
+  "images/tv-unit/tv8.jpeg",
+  "images/tv-unit/tv9.jpeg",
+  "images/tv-unit/tv10.jpeg",
+  "images/tv-unit/tv11.jpeg",
+  "images/tv-unit/tv12.jpeg",
+  "images/tv-unit/tv13.jpeg",
+  "images/tv-unit/tv14.jpeg",
+  "images/tv-unit/tv15.jpeg",
+  "images/tv-unit/tv16.jpeg",
+  "images/tv-unit/tv17.jpeg"
 ],
 
 "Fall Ceiling": [
@@ -147,7 +147,9 @@ const galleryImages = {
 
 document.querySelectorAll("[data-gallery]").forEach((folder, index) => {
 
-  const category = Object.keys(galleryImages)[index];
+  const category = folder.querySelector("h3").textContent
+  .replace(/^\d+\.\s*/, "")
+  .trim();
   const images = galleryImages[category];
 
   const image = folder.querySelector(".gallery-image");
