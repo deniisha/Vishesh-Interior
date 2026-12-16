@@ -81,7 +81,18 @@ const galleryImages = {
   "images/living-room/living1.jpeg",
   "images/living-room/living2.jpeg",
   "images/living-room/living3.jpeg",
-  "images/living-room/living4.jpeg"
+  "images/living-room/living4.jpeg",
+  "images/living-room/living5.jpeg",
+  "images/living-room/living6.jpeg",
+  "images/living-room/living7.jpeg",
+  "images/living-room/living8.jpeg",
+  "images/living-room/living9.jpeg",
+  "images/living-room/living10.jpeg",
+  "images/living-room/living11.jpeg",
+  "images/living-room/living12.jpeg",
+  "images/living-room/living13.jpeg",
+  "images/living-room/living14.jpeg",
+  "images/living-room/living15.jpeg"
 ],
 
   "Modular Kitchen": [
@@ -89,7 +100,17 @@ const galleryImages = {
   "images/modular-kitchen/kitchen2.jpeg",
   "images/modular-kitchen/kitchen3.jpeg",
   "images/modular-kitchen/kitchen4.jpeg",
-  "images/modular-kitchen/kitchen5.jpeg"
+  "images/modular-kitchen/kitchen5.jpeg",
+  "images/modular-kitchen/kitchen6.jpeg",
+  "images/modular-kitchen/kitchen7.jpeg",
+  "images/modular-kitchen/kitchen8.jpeg",
+  "images/modular-kitchen/kitchen9.jpeg",
+  "images/modular-kitchen/kitchen10.jpeg",
+  "images/modular-kitchen/kitchen11.jpeg",
+  "images/modular-kitchen/kitchen12.jpeg",
+  "images/modular-kitchen/kitchen13.jpeg",
+  "images/modular-kitchen/kitchen14.jpeg",
+  "images/modular-kitchen/kitchen15.jpeg"
 ],
 
 "Bedroom": [
@@ -98,7 +119,15 @@ const galleryImages = {
   "images/bedroom/bedroom3.jpeg",
   "images/bedroom/bedroom4.jpeg",
   "images/bedroom/bedroom5.jpeg",
-  "images/bedroom/bedroom6.jpeg"
+  "images/bedroom/bedroom6.jpeg",
+  "images/bedroom/bedroom7.jpeg",
+  "images/bedroom/bedroom8.jpeg",
+  "images/bedroom/bedroom9.jpeg",
+  "images/bedroom/bedroom10.jpeg",
+  "images/bedroom/bedroom11.jpeg",
+  "images/bedroom/bedroom12.jpeg",
+  "images/bedroom/bedroom13.jpeg",
+  "images/bedroom/bedroom14.jpeg"
 ],
 
 "Bathroom": [
@@ -106,7 +135,17 @@ const galleryImages = {
   "images/bathroom/bathroom2.jpeg",
   "images/bathroom/bathroom3.jpeg",
   "images/bathroom/bathroom4.jpeg",
-  "images/bathroom/bathroom5.jpeg"
+  "images/bathroom/bathroom5.jpeg",
+  "images/bathroom/bathroom6.jpeg",
+  "images/bathroom/bathroom7.jpeg",
+  "images/bathroom/bathroom8.jpeg",
+  "images/bathroom/bathroom9.jpeg",
+  "images/bathroom/bathroom10.jpeg",
+  "images/bathroom/bathroom11.jpeg",
+  "images/bathroom/bathroom12.jpeg",
+  "images/bathroom/bathroom13.jpeg",
+  "images/bathroom/bathroom14.jpeg",
+  "images/bathroom/bathroom15.jpeg"
 ],
 
 "TV Unit": [
